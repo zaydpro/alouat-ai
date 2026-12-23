@@ -852,6 +852,7 @@
                 decrementQuota();
 
             } catch (error) {
+              console.error("GEN_ERR:", error);
                 showAlert('حدث خطأ أثناء الاتصال بخادم الذكاء الاصطناعي. يرجى المحاولة مرة أخرى بعد قليل.');
             } finally {
                 btn.disabled = false;
