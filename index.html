@@ -775,29 +775,34 @@
         }
 
         // تشغيل الأداة واستدعاء Gemini API مع Exponential Backoff
-        async function callGeminiWithRetry(payload, maxRetries = 3) {
-            let delay = 1000;
-            for (let attempt = 0; attempt < maxRetries; attempt++) {
-                try {
-                    const response = await fetch(API_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
+        async function callGeminiwithRetry(payload, maxRetries = 3) {
+  let delay = 1000;
+  const prompt = payload?.contents?.[0]?.parts?.[0]?.text || "";
+  const systemInstruction = payload?.systemInstruction?.parts?.[0]?.text || "";
 
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    const data = await response.json();
-                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (!text) throw new Error('لم يتم إرجاع نص من النموذج');
-                    return text;
-                } catch (err) {
-                    if (attempt === maxRetries - 1) throw err;
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    delay *= 2;
-                }
-            }
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, systemInstruction }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const text = data.text;
+      if (!text) throw new Error("لم يتم إرجاع نص من النموذج");
+      return text;
+    } catch (err) {
+      if (attempt === maxRetries - 1) throw err;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      delay *= 2;
+    }
+  }
+}
         }
 
         async function runActiveTool() {
