@@ -842,8 +842,15 @@ function formatMarkdown(text = '') {
       continue;
     }
 
-    closeList();
-    html += `<p class="my-1.5 leading-relaxed text-zinc-200">${applyInlineMarkdown(line)}</p>`;
+const orderedMatch = line.match(/^\s*\d+[.)]\s+(.*)$/);
+if (orderedMatch) {
+  closeList();
+  html += `<p class="my-1.5 pr-4 leading-relaxed text-zinc-200">${applyInlineMarkdown(orderedMatch[1])}</p>`;
+  continue;
+}
+
+closeList();
+html += `<p class="my-1.5 leading-relaxed text-zinc-200">${applyInlineMarkdown(line)}</p>`;
   }
 
   closeList();
@@ -947,7 +954,7 @@ resultOutput.innerHTML = formatMarkdown(generatedText.trim());
 
         // نسخ النتيجة إلى الحافظة
         function copyResult() {
-            const text = document.getElementById('result-output').textContent;
+const text = (document.getElementById('result-output')?.innerText || '').trim();
             if (!text) return;
 
             const textarea = document.createElement('textarea');
