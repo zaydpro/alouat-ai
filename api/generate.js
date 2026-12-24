@@ -27,7 +27,7 @@ export default async function handler(req, res) {
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-"openai/gpt-oss-120b"        messages,
+model: "openai/gpt-oss-120b",        messages,
         temperature: 0.7,
       }),
     });
