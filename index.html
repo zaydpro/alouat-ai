@@ -774,7 +774,90 @@
             document.getElementById('alert-box').classList.add('hidden');
         }
 
-        // تشغيل الأداة واستدعاء Gemini API مع Exponential Backoff
+function formatMarkdown(text = '') {
+  const escapeHtml = (str) =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const lines = String(text).replace(/\r\n/g, '\n').split('\n');
+  let html = '';
+  let inList = false;
+  let inCodeBlock = false;
+
+  const closeList = () => {
+    if (inList) {
+      html += '</ul>';
+      inList = false;
+    }
+  };
+
+  for (const rawLine of lines) {
+    if (rawLine.trim().startsWith('```')) {
+      closeList();
+      if (!inCodeBlock) {
+        inCodeBlock = true;
+        html += '<pre class="bg-zinc-900/90 border border-zinc-700/60 rounded-xl p-3 my-3 overflow-x-auto text-xs text-zinc-100"><code>';
+      } else {
+        inCodeBlock = false;
+        html += '</code></pre>';
+      }
+      continue;
+    }
+
+    if (inCodeBlock) {
+      html += escapeHtml(rawLine) + '\n';
+      continue;
+    }
+
+    const line = escapeHtml(rawLine);
+
+    if (!line.trim()) {
+      closeList();
+      continue;
+    }
+
+    const headingMatch = line.match(/^(#{1,3})\s+(.*)$/);
+    if (headingMatch) {
+      closeList();
+      const level = headingMatch[1].length;
+      const classes =
+        level === 1
+          ? 'text-lg font-extrabold text-white mt-3 mb-2'
+          : level === 2
+            ? 'text-base font-bold text-violet-300 mt-3 mb-1.5'
+            : 'text-sm font-bold text-blue-300 mt-2 mb-1';
+      html += `<h${level} class="${classes}">${applyInlineMarkdown(headingMatch[2])}</h${level}>`;
+      continue;
+    }
+
+    const listMatch = line.match(/^\s*[-*•]\s+(.*)$/);
+    if (listMatch) {
+      if (!inList) {
+        html += '<ul class="list-disc pr-5 space-y-1 my-2 text-zinc-200">';
+        inList = true;
+      }
+      html += `<li>${applyInlineMarkdown(listMatch[1])}</li>`;
+      continue;
+    }
+
+    closeList();
+    html += `<p class="my-1.5 leading-relaxed text-zinc-200">${applyInlineMarkdown(line)}</p>`;
+  }
+
+  closeList();
+  if (inCodeBlock) html += '</code></pre>';
+  return html;
+}
+
+function applyInlineMarkdown(str) {
+  return str
+    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-zinc-800 text-violet-300 text-xs">$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-white">$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em class="italic text-zinc-100">$1</em>');
+}
+        
         async function callGeminiwithRetry(payload, maxRetries = 3) {
   let delay = 1000;
   const prompt = payload?.contents?.[0]?.parts?.[0]?.text || "";
@@ -847,7 +930,7 @@
                 const generatedText = await callGeminiwithRetry(payload);
 
                 // عرض النتيجة وخصم محاولة واحدة
-                resultOutput.textContent = generatedText.trim();
+resultOutput.innerHTML = formatMarkdown(generatedText.trim());
                 resultContainer.classList.remove('hidden');
                 decrementQuota();
 
