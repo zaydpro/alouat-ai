@@ -861,7 +861,7 @@ html += `<p class="my-1.5 leading-relaxed text-zinc-200">${applyInlineMarkdown(l
 function applyInlineMarkdown(str) {
   return str
     .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-zinc-800 text-violet-300 text-xs">$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-white">$1</strong>')
+.replace(/\*\*([\s\S]*?)\*\*/g, '<strong class="font-bold text-white">$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em class="italic text-zinc-100">$1</em>');
 }
         
