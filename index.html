@@ -1,29 +1,48 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-    <!-- SEO & Meta -->
-<meta name="description" content="Alouat AI منصة عربية سريعة لأدوات الذكاء الاصطناعي لتوليد المحتوى والأفكار والنصوص في مكان واحد." />
-<meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://alouat-ai.vercel.app/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alouat AI - كل أدوات الذكاء الاصطناعي في مكان واحد</title>
 
-<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="ar_AR" />
-<meta property="og:site_name" content="Alouat AI" />
+<!-- SEO & Meta -->
+<meta name="description" content="منصة عربية سريعة لأدوات الذكاء الاصطناعي لتوليد المحتوى والأفكار والنصوص في مكان واحد." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://alouat-ai.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="Alouat AI" />
 <meta property="og:title" content="Alouat AI - كل أدوات الذكاء الاصطناعي في مكان واحد" />
 <meta property="og:description" content="أنشئ نصوصاً وأفكاراً ومحتوى عربياً باحترافية وسرعة عبر أدوات Alouat AI." />
-<meta property="og:url" content="https://alouat-ai.vercel.app/" />
-<!-- أضف صورة معاينة لاحقاً واربطها هنا مثل: https://alouat-ai.vercel.app/og-image.png -->
-<!-- <meta property="og:image" content="https://alouat-ai.vercel.app/og-image.png" /> -->
+  <meta property="og:url" content="https://alouat-ai.vercel.app/" />
+  <meta property="og:image" content="https://alouat-ai.vercel.app/og-image.png" />
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Alouat AI - كل أدوات الذكاء الاصطناعي في مكان واحد" />
 <meta name="twitter:description" content="أنشئ نصوصاً وأفكاراً ومحتوى عربياً باحترافية وسرعة عبر أدوات Alouat AI." />
-    <meta name="google-site-verification" content="-1fGblyxsDIh7VJsHX46043evWA5VgmfhVx7_LWI5tM" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>alouat ai - كل أدوات الذكاء الاصطناعي في مكان واحد</title>
+
+  <meta name="twitter:image" content="https://alouat-ai.vercel.app/og-image.png" />
+
+  <!-- Google Search Console -->
+  <meta name="google-site-verification" content="1f6blYxSDlN7vJsMXA46043evMAS9gFrMVX7_LMi5TM" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alouat AI",
+    "url": "https://alouat-ai.vercel.app/",
+    "inLanguage": "ar",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "description": "منصة عربية لأدوات الذكاء الاصطناعي لتوليد المحتوى والأفكار والنصوص."
+  }
+  </script>
     <!-- تحميل Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- خط Cairo العربي الحديث من Google Fonts -->
@@ -302,20 +321,24 @@
 
                 <!-- منطقة عرض النتيجة -->
                 <div id="result-container" class="hidden mt-8 pt-6 border-t border-zinc-800">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-bold text-emerald-400 flex items-center gap-2">
-                            <i class="fa-solid fa-circle-check"></i>
-                            النتيجة الجاهزة:
-                        </span>
-                        <button onclick="copyResult()" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 transition-colors flex items-center gap-1.5">
-                            <i class="fa-regular fa-copy"></i>
-                            <span id="copy-btn-text">نسخ النص</span>
-                        </button>
-                        <button onclick="downloadResult()" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 transition-colors flex items-center gap-1.5">
-  <i class="fa-solid fa-download"></i>
-  <span id="download-btn-text">تنزيل النتيجة</span>
-</button>
-                    </div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+  <span class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check"></i>
+    النتيجة الجاهزة
+  </span>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <button onclick="copyResult()" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 transition-colors flex items-center gap-1.5">
+      <i class="fa-regular fa-copy"></i>
+      <span id="copy-btn-text">نسخ النص</span>
+    </button>
+
+    <button onclick="downloadResult()" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 transition-colors flex items-center gap-1.5">
+      <i class="fa-solid fa-download"></i>
+      <span id="download-btn-text">تنزيل النتيجة</span>
+    </button>
+  </div>
+</div>
                     <div id="result-output" class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 text-sm sm:text-base text-zinc-200 leading-relaxed whitespace-pre-wrap select-all"></div>
                 </div>
 
