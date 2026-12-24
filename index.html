@@ -311,6 +311,10 @@
                             <i class="fa-regular fa-copy"></i>
                             <span id="copy-btn-text">نسخ النص</span>
                         </button>
+                        <button onclick="downloadResult()" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 transition-colors flex items-center gap-1.5">
+  <i class="fa-solid fa-download"></i>
+  <span id="download-btn-text">تنزيل النتيجة</span>
+</button>
                     </div>
                     <div id="result-output" class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 text-sm sm:text-base text-zinc-200 leading-relaxed whitespace-pre-wrap select-all"></div>
                 </div>
@@ -993,7 +997,26 @@ const text = (document.getElementById('result-output')?.innerText || '').trim();
             }
             document.body.removeChild(textarea);
         }
+// تنزيل النتيجة كملف نصي يدعم العربية //
+function downloadResult() {
+  const text = (document.getElementById('result-output')?.innerText || '').trim();
+  if (!text) return;
 
+  const bom = '\uFEFF';
+  const blob = new Blob([bom + text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  const stamp = new Date().toISOString().slice(0, 10);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `alouat-ai-${stamp}.txt`;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
         // فتح وإغلاق نافذة الترقية
         function openUpgradeModal() {
             const modal = document.getElementById('upgrade-modal');
