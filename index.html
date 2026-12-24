@@ -680,7 +680,7 @@
                 return 50;
             }
             const count = parseInt(localStorage.getItem(STORAGE_KEY_COUNT), 10);
-            return isNaN(count) ? isNaN(count) ? 50 : count
+            return isNaN(count) ? 50 : count;
         }
 
         function decrementQuota() {
@@ -708,7 +708,7 @@
 
             if (quotaDots) {
                 let dotsHtml = '';
-                for (let i = 0; i < MAX_DAILY_QUOTA; i++) {
+                for (let i = 0; i < 10; i++) {
                     if (i < remaining) {
                         dotsHtml += `<span class="w-3 h-3 rounded-full bg-gradient-to-br from-violet-500 to-blue-500 shadow-sm shadow-violet-500/50"></span>`;
                     } else {
