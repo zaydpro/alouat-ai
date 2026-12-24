@@ -676,11 +676,11 @@
             const today = getTodayString();
             if (savedDate !== today) {
                 localStorage.setItem(STORAGE_KEY_DATE, today);
-                localStorage.setItem(STORAGE_KEY_COUNT, String(MAX_DAILY_QUOTA));
-                return MAX_DAILY_QUOTA;
+                localStorage.setItem(STORAGE_KEY_COUNT, String(50));
+                return 50;
             }
             const count = parseInt(localStorage.getItem(STORAGE_KEY_COUNT), 10);
-            return isNaN(count) ? MAX_DAILY_QUOTA : count;
+            return isNaN(count) ? isNaN(count) ? 50 : count
         }
 
         function decrementQuota() {
@@ -696,9 +696,9 @@
             const quotaText = document.getElementById('quota-text');
             const quotaDots = document.getElementById('quota-dots');
 
-            if (navBadge) navBadge.textContent = `${remaining}/${MAX_DAILY_QUOTA}`;
+            if (navBadge) navBadge.textContent = `${remaining}/50`;
             if (quotaText) {
-                quotaText.textContent = `${remaining} / ${MAX_DAILY_QUOTA} متبقية`;
+                quotaText.textContent = `${remaining} / 50 متبقية`;
                 if (remaining === 0) {
                     quotaText.className = 'text-sm font-extrabold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-lg border border-rose-500/20';
                 } else {
