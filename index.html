@@ -562,9 +562,9 @@
         const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
         // إعدادات الحصة المجانية اليومية (3 محاولات)
-        const MAX_DAILY_QUOTA = 3;
-        const STORAGE_KEY_COUNT = 'alouat_ai_quota_remaining';
-        const STORAGE_KEY_DATE = 'alouat_ai_quota_date';
+const MAX_DAILY_QUOTA = 50;
+const STORAGE_KEY_COUNT = 'alouat_ai_quota_remaining_v2';
+const STORAGE_KEY_DATE = 'alouat_ai_quota_date_v2';
 
         // بيانات الأدوات الأربع
         const TOOLS = {
