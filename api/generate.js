@@ -14,7 +14,10 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Prompt is required" });
     }
 
-    const messages = [];
+const guardRail =
+      "مهم جداً: أنت أداة لتوليد النصوص والأفكار والسيناريوهات المكتوبة فقط، ولا يمكنك إنشاء أو تصميم أو مونتاج صور أو مقاطع فيديو فعلية. إذا طلب منك المستخدم إنشاء صورة أو فيديو، أو سأل «هل يمكنك إنشاء فيديو؟»، لا تعده بتسليم فيديو ولا تكتب إعلاناً يدّعي تقديم خدمة مونتاج، بل وضّح له بلطف في سطر واحد أنك تولّد النصوص فقط، ثم أعطه فوراً سيناريو مكتوباً أو وصفاً جاهزاً (أو برومبت) يساعده على تصوير الفيديو بنفسه.";
+
+    const messages = [{ role: "system", content: guardRail }];
     if (systemInstruction) {
       messages.push({ role: "system", content: systemInstruction });
     }
