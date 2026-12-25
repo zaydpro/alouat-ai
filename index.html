@@ -1033,6 +1033,11 @@ resultOutput.innerHTML = formatMarkdown(generatedText.trim());
                 resultContainer.classList.remove('hidden');
                 decrementQuota();
 
+              window.alouatSaveHistory?.({
+  tool: tool?.name || tool?.title || currentToolId || 'أداة ذكية',
+  prompt: typeof userInput === 'string' ? userInput : (userInput?.value || ''),
+  output: generatedText,
+});
             } catch (error) {
               console.error("GEN_ERR:", error);
                 showAlert('حدث خطأ أثناء الاتصال بخادم الذكاء الاصطناعي. يرجى المحاولة مرة أخرى بعد قليل.');
